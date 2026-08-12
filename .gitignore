@@ -1,0 +1,16 @@
+# Dépendances et builds (chaque sous-projet a aussi son propre .gitignore)
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Python (connecteur Odoo)
+__pycache__/
+*.pyc
+
+# Secrets et données locales
+.env
+.env.local
+
+# Divers
+*.log
+.DS_Store

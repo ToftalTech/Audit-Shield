@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_audit_shield" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.audit.shield</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Audit Shield" string="Audit Shield"
+                     data-key="audit_shield_connector">
+                    <h2>Audit Shield</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="audit_shield_enabled"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="audit_shield_enabled"
+                                       string="Transmettre les événements vers Audit Shield"/>
+                                <div class="text-muted">
+                                    Envoie automatiquement à Audit Shield les créations,
+                                    modifications, suppressions et validations sur les
+                                    factures, commandes d'achat et mouvements de stock.
+                                </div>
+                                <div class="content-group" invisible="not audit_shield_enabled">
+                                    <div class="mt16">
+                                        <label for="audit_shield_url" string="URL de l'API"/>
+                                        <field name="audit_shield_url" placeholder="https://audit-shield.exemple.com"/>
+                                    </div>
+                                    <div class="mt8">
+                                        <label for="audit_shield_api_key" string="Clé API"/>
+                                        <field name="audit_shield_api_key" password="True"/>
+                                    </div>
+                                    <div class="mt8">
+                                        <label for="audit_shield_timeout" string="Délai d'attente (s)"/>
+                                        <field name="audit_shield_timeout"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
