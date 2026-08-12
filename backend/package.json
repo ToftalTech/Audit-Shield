@@ -1,0 +1,32 @@
+{
+  "name": "audit-shield-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Audit Shield Core — moteur de chaînage cryptographique, API d'ingestion et de vérification de la piste d'audit.",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "source:create": "tsx src/scripts/manageSource.ts create",
+    "source:list": "tsx src/scripts/manageSource.ts list",
+    "source:rotate": "tsx src/scripts/manageSource.ts rotate",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "uuid": "^9.0.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.9",
+    "@types/uuid": "^9.0.8",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3"
+  }
+}
