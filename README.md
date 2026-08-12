@@ -84,6 +84,8 @@ l'installation du module dans une instance Odoo 19 et sa configuration
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — positionnement, choix
   techniques, modèle de données, modèle de sécurité, limites du MVP.
 - [`docs/DEMO.md`](docs/DEMO.md) — scénario de démonstration pas à pas.
+- [`docs/DEPLOY.md`](docs/DEPLOY.md) — déploiement du dashboard sur
+  Vercel et du backend sur Railway.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — évolutions envisagées
   (multi-ERP, registre distribué, gestion fine des rôles...).
 
