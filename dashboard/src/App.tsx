@@ -13,7 +13,7 @@ function ProtectedLayout() {
   const { isAuthenticated } = useAuth();
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   return (
-    <div className="min-h-screen bg-ink-950">
+    <div className="min-h-screen bg-slate-50 dark:bg-ink-950">
       <Nav />
       <Outlet />
     </div>

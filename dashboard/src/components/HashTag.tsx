@@ -21,11 +21,13 @@ export function HashTag({ value, label }: { value: string; label?: string }) {
       type="button"
       onClick={copy}
       title={value}
-      className="group inline-flex items-center gap-1.5 rounded border border-ink-600 bg-ink-800 px-2 py-1 font-mono text-xs text-slate-300 hover:border-ink-500"
+      className="group inline-flex items-center gap-1.5 rounded border border-slate-300 bg-slate-100 px-2 py-1 font-mono text-xs text-slate-700 hover:border-slate-400 dark:border-ink-600 dark:bg-ink-800 dark:text-slate-300 dark:hover:border-ink-500"
     >
       {label && <span className="text-slate-500">{label}</span>}
       <span>{isGenesis ? "genèse (0…0)" : `${value.slice(0, 10)}…${value.slice(-6)}`}</span>
-      <span className="text-slate-600 group-hover:text-slate-400">{copied ? "✓" : "⧉"}</span>
+      <span className="text-slate-500 group-hover:text-slate-700 dark:text-slate-600 dark:group-hover:text-slate-400">
+        {copied ? "✓" : "⧉"}
+      </span>
     </button>
   );
 }

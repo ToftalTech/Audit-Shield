@@ -24,16 +24,20 @@ export function JsonDiff({ oldValue, newValue }: { oldValue: unknown; newValue: 
           <th className="px-3 py-2">Après</th>
         </tr>
       </thead>
-      <tbody className="divide-y divide-ink-800">
+      <tbody className="divide-y divide-slate-200 dark:divide-ink-800">
         {keys.map((key) => {
           const before = stringifyValue(oldObj[key]);
           const after = stringifyValue(newObj[key]);
           const changed = before !== after;
           return (
-            <tr key={key} className={changed ? "bg-amber-950/30" : ""}>
-              <td className="px-3 py-2 font-mono text-slate-400">{key}</td>
+            <tr key={key} className={changed ? "bg-amber-50 dark:bg-amber-950/30" : ""}>
+              <td className="px-3 py-2 font-mono text-slate-600 dark:text-slate-400">{key}</td>
               <td className="px-3 py-2 text-slate-500">{before}</td>
-              <td className={`px-3 py-2 ${changed ? "font-medium text-slate-100" : "text-slate-400"}`}>
+              <td
+                className={`px-3 py-2 ${
+                  changed ? "font-medium text-slate-900 dark:text-slate-100" : "text-slate-600 dark:text-slate-400"
+                }`}
+              >
                 {after}
               </td>
             </tr>

@@ -54,27 +54,27 @@ export function Sources() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-8">
-      <h1 className="mb-1 text-xl font-semibold text-slate-100">Sources connectées</h1>
+      <h1 className="mb-1 text-xl font-semibold text-slate-900 dark:text-slate-100">Sources connectées</h1>
       <p className="mb-6 text-sm text-slate-500">
         Les connecteurs (Odoo, futurs ERP...) autorisés à transmettre des événements à Audit
         Shield.
       </p>
 
       {revealedKey && (
-        <div className="mb-6 rounded-lg border border-amber-800 bg-amber-950/50 p-4">
-          <p className="font-medium text-amber-400">
+        <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/50">
+          <p className="font-medium text-amber-700 dark:text-amber-400">
             Clé API pour « {revealedKey.name} » — à copier maintenant
           </p>
-          <p className="mt-1 text-sm text-amber-300/80">
+          <p className="mt-1 text-sm text-amber-700/80 dark:text-amber-300/80">
             Elle ne sera plus jamais affichée. Renseignez-la dans la configuration du connecteur
             (ex: Paramètres Généraux &gt; Audit Shield, côté Odoo).
           </p>
-          <code className="mt-3 block break-all rounded bg-ink-950 p-3 text-sm text-slate-200">
+          <code className="mt-3 block break-all rounded bg-white p-3 text-sm text-slate-800 dark:bg-ink-950 dark:text-slate-200">
             {revealedKey.apiKey}
           </code>
           <button
             onClick={() => setRevealedKey(null)}
-            className="mt-3 rounded-md border border-ink-600 px-3 py-1 text-sm text-slate-300 hover:bg-ink-800"
+            className="mt-3 rounded-md border border-slate-300 px-3 py-1 text-sm text-slate-700 hover:bg-slate-100 dark:border-ink-600 dark:text-slate-300 dark:hover:bg-ink-800"
           >
             J'ai copié la clé
           </button>
@@ -86,7 +86,7 @@ export function Sources() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Nom de la source (ex: Odoo 19 - Démo)"
-          className="flex-1 rounded-md border border-ink-600 bg-ink-800 px-3 py-2 text-sm text-slate-200 placeholder:text-slate-600"
+          className="flex-1 rounded-md border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 dark:border-ink-600 dark:bg-ink-800 dark:text-slate-200 dark:placeholder:text-slate-600"
           required
           minLength={2}
         />
@@ -98,7 +98,7 @@ export function Sources() {
         </button>
       </form>
 
-      {error && <p className="mb-4 text-sm text-rose-400">{error}</p>}
+      {error && <p className="mb-4 text-sm text-rose-600 dark:text-rose-400">{error}</p>}
       {loading ? (
         <p className="text-sm text-slate-500">Chargement…</p>
       ) : (
@@ -106,13 +106,13 @@ export function Sources() {
           {sources.map((source) => (
             <li
               key={source.id}
-              className="flex items-center justify-between rounded-lg border border-ink-700 bg-ink-900 p-4"
+              className="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-4 dark:border-ink-700 dark:bg-ink-900"
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-medium text-slate-100">{source.name}</span>
+                  <span className="font-medium text-slate-900 dark:text-slate-100">{source.name}</span>
                   {source.revoked && (
-                    <span className="rounded border border-rose-800 bg-rose-950 px-2 py-0.5 text-xs text-rose-400">
+                    <span className="rounded border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs text-rose-700 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-400">
                       Révoquée
                     </span>
                   )}
@@ -125,13 +125,13 @@ export function Sources() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleRotate(source.id, source.name)}
-                    className="rounded-md border border-ink-600 px-3 py-1.5 text-xs text-slate-300 hover:bg-ink-800"
+                    className="rounded-md border border-slate-300 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 dark:border-ink-600 dark:text-slate-300 dark:hover:bg-ink-800"
                   >
                     Régénérer la clé
                   </button>
                   <button
                     onClick={() => handleRevoke(source.id, source.name)}
-                    className="rounded-md border border-rose-800 px-3 py-1.5 text-xs text-rose-400 hover:bg-rose-950"
+                    className="rounded-md border border-rose-200 px-3 py-1.5 text-xs text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-950"
                   >
                     Révoquer
                   </button>

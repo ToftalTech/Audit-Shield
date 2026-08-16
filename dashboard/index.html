@@ -4,8 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Audit Shield — Dashboard</title>
+    <script>
+      // Applique la classe "dark" avant le premier rendu React, pour éviter
+      // un flash du mauvais thème au chargement (voir ThemeContext.tsx pour
+      // la logique complète, y compris la persistance du choix).
+      (function () {
+        var stored = localStorage.getItem("auditShield.theme");
+        if (stored !== "light") document.documentElement.classList.add("dark");
+      })();
+    </script>
   </head>
-  <body class="bg-ink-950 text-slate-200">
+  <body class="bg-slate-50 text-slate-800 dark:bg-ink-950 dark:text-slate-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

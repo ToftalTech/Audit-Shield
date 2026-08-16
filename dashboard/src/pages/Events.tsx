@@ -42,7 +42,7 @@ export function Events() {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-8">
-      <h1 className="mb-1 text-xl font-semibold text-slate-100">Registre d'audit</h1>
+      <h1 className="mb-1 text-xl font-semibold text-slate-900 dark:text-slate-100">Registre d'audit</h1>
       <p className="mb-6 text-sm text-slate-500">
         {total} événement{total > 1 ? "s" : ""} enregistré{total > 1 ? "s" : ""}.
       </p>
@@ -54,7 +54,7 @@ export function Events() {
             setModel(e.target.value);
             setOffset(0);
           }}
-          className="rounded-md border border-ink-600 bg-ink-800 px-3 py-2 text-sm text-slate-200"
+          className="rounded-md border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-800 dark:border-ink-600 dark:bg-ink-800 dark:text-slate-200"
         >
           <option value="">Tous les modèles</option>
           {KNOWN_MODELS.map((m) => (
@@ -69,7 +69,7 @@ export function Events() {
             setAction(e.target.value);
             setOffset(0);
           }}
-          className="rounded-md border border-ink-600 bg-ink-800 px-3 py-2 text-sm text-slate-200"
+          className="rounded-md border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-800 dark:border-ink-600 dark:bg-ink-800 dark:text-slate-200"
         >
           <option value="">Toutes les actions</option>
           {ACTIONS.map((a) => (
@@ -82,13 +82,13 @@ export function Events() {
           value={recordId}
           onChange={(e) => setRecordId(e.target.value)}
           placeholder="ID d'objet (recordId)"
-          className="rounded-md border border-ink-600 bg-ink-800 px-3 py-2 text-sm text-slate-200 placeholder:text-slate-600"
+          className="rounded-md border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 dark:border-ink-600 dark:bg-ink-800 dark:text-slate-200 dark:placeholder:text-slate-600"
         />
         <input
           value={user}
           onChange={(e) => setUser(e.target.value)}
           placeholder="Utilisateur"
-          className="rounded-md border border-ink-600 bg-ink-800 px-3 py-2 text-sm text-slate-200 placeholder:text-slate-600"
+          className="rounded-md border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 dark:border-ink-600 dark:bg-ink-800 dark:text-slate-200 dark:placeholder:text-slate-600"
         />
         <button
           type="submit"
@@ -98,13 +98,13 @@ export function Events() {
         </button>
       </form>
 
-      {error && <p className="mb-4 text-sm text-rose-400">{error}</p>}
+      {error && <p className="mb-4 text-sm text-rose-600 dark:text-rose-400">{error}</p>}
       {loading ? (
         <p className="text-sm text-slate-500">Chargement…</p>
       ) : (
         <>
           <EventTable events={events} />
-          <div className="mt-4 flex items-center justify-between text-sm text-slate-400">
+          <div className="mt-4 flex items-center justify-between text-sm text-slate-600 dark:text-slate-400">
             <span>
               Page {page} / {pageCount}
             </span>
@@ -112,14 +112,14 @@ export function Events() {
               <button
                 disabled={offset === 0}
                 onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
-                className="rounded-md border border-ink-600 px-3 py-1 disabled:opacity-40"
+                className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-40 dark:border-ink-600"
               >
                 Précédent
               </button>
               <button
                 disabled={offset + PAGE_SIZE >= total}
                 onClick={() => setOffset(offset + PAGE_SIZE)}
-                className="rounded-md border border-ink-600 px-3 py-1 disabled:opacity-40"
+                className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-40 dark:border-ink-600"
               >
                 Suivant
               </button>

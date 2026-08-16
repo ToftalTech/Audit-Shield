@@ -23,13 +23,13 @@ export function Verify() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-8">
-      <h1 className="mb-1 text-xl font-semibold text-slate-100">Vérification d'intégrité</h1>
+      <h1 className="mb-1 text-xl font-semibold text-slate-900 dark:text-slate-100">Vérification d'intégrité</h1>
       <p className="mb-6 text-sm text-slate-500">
         Recalcule l'intégralité de la chaîne de hash à partir du contenu brut du registre — relu
         depuis le disque à chaque vérification, indépendamment de tout cache applicatif.
       </p>
 
-      <div className="rounded-lg border border-ink-700 bg-ink-900 p-6">
+      <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-ink-700 dark:bg-ink-900">
         <div className="mb-4 flex items-center justify-between">
           <ChainStatusBadge result={result} />
           <button
@@ -41,30 +41,30 @@ export function Verify() {
           </button>
         </div>
 
-        {error && <p className="text-sm text-rose-400">{error}</p>}
+        {error && <p className="text-sm text-rose-600 dark:text-rose-400">{error}</p>}
 
         {result && (
           <div className="space-y-3 text-sm">
-            <p className="text-slate-400">
+            <p className="text-slate-600 dark:text-slate-400">
               {result.eventsChecked} événement{result.eventsChecked > 1 ? "s" : ""} vérifié
               {result.eventsChecked > 1 ? "s" : ""} — {new Date(result.verifiedAt).toLocaleString("fr-FR")}
             </p>
             {!result.valid && result.brokenAt && (
-              <div className="rounded-md border border-rose-800 bg-rose-950/50 p-4">
-                <p className="font-medium text-rose-400">
+              <div className="rounded-md border border-rose-200 bg-rose-50 p-4 dark:border-rose-800 dark:bg-rose-950/50">
+                <p className="font-medium text-rose-700 dark:text-rose-400">
                   Rupture de la chaîne à l'événement #{result.brokenAt.sequence}
                 </p>
-                <p className="mt-1 text-rose-300">{result.brokenAt.reason}</p>
+                <p className="mt-1 text-rose-700/80 dark:text-rose-300">{result.brokenAt.reason}</p>
                 <Link
                   to={`/events/${result.brokenAt.id}`}
-                  className="mt-2 inline-block text-sky-400 hover:underline"
+                  className="mt-2 inline-block text-sky-600 hover:underline dark:text-sky-400"
                 >
                   Examiner l'événement concerné →
                 </Link>
               </div>
             )}
             {result.valid && (
-              <p className="rounded-md border border-emerald-800 bg-emerald-950/50 p-4 text-emerald-400">
+              <p className="rounded-md border border-emerald-200 bg-emerald-50 p-4 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400">
                 Chaque hash correspond au contenu enregistré, et chaque hash précédent correspond
                 bien au hash de l'événement qui le précède. Aucune altération détectée.
               </p>
